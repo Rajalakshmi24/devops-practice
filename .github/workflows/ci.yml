@@ -25,8 +25,8 @@ jobs:
             aquasec/trivy:latest image \
             --no-progress \
             --severity HIGH,CRITICAL \
-            --exit-code 0 \
-            ${{ secrets.DOCKER_USERNAME }}/my-first-app:latest
+            --exit-code 1 \
+            nginx:1.19
 
       - name: Push image to Docker Hub
         run: docker push ${{ secrets.DOCKER_USERNAME }}/my-first-app:latest
