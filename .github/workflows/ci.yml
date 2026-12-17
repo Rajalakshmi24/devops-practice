@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Build, Scan, and Push Docker Image
 
 on:
   push:
@@ -17,6 +17,16 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/my-first-app:latest .
+
+      - name: Scan Docker image for vulnerabilities (Trivy)
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --no-progress \
+            --severity HIGH,CRITICAL \
+            --exit-code 0 \
+            ${{ secrets.DOCKER_USERNAME }}/my-first-app:latest
 
       - name: Push image to Docker Hub
         run: docker push ${{ secrets.DOCKER_USERNAME }}/my-first-app:latest
